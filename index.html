@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modality face off: Multimodal Affective Computing with EEG &amp; Facial Expressions (SVM) | Svevo de Weert</title>
+  <meta name="description" content="M.Sc. thesis by Svevo de Weert (Tilburg University, 2017) comparing and fusing EEG (Emotiv EPOC) and facial expression (CERT) temporal features via SVM (SMO) classifiers for discrete emotion recognition.">
+  <meta name="author" content="Svevo de Weert">
+  <meta name="keywords" content="affective computing, multimodal machine learning, EEG, electroencephalography, facial expression recognition, SVM, support vector machine, Emotiv EPOC, CERT, Tilburg University, Svevo de Weert">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Modality face off: Detecting affect by analyzing electroencephalography and facial expressions">
+  <meta property="og:description" content="Applied machine learning M.Sc. thesis evaluating unimodal vs. feature-level fused EEG and facial expression SVM classifiers across five discrete affective states.">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Google Scholar Citation Metadata -->
+  <meta name="citation_title" content="Modality face off: Detecting affect by analyzing electroencephalography and facial expressions">
+  <meta name="citation_author" content="de Weert, Svevo">
+  <meta name="citation_publication_date" content="2017/12">
+  <meta name="citation_dissertation_institution" content="Tilburg University">
+  <meta name="citation_pdf_url" content="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">M.Sc. Thesis · Applied Machine Learning &amp; Affective Computing</p>
+      <h1>Modality face off</h1>
+      <p class="subtitle">Detecting affect by analyzing electroencephalography and facial expressions</p>
+
+      <dl class="meta-list">
+        <div>
+          <dt>Author</dt>
+          <dd>Svevo de Weert</dd>
+        </div>
+        <div>
+          <dt>Institution</dt>
+          <dd>Tilburg University (Faculty of Humanities)</dd>
+        </div>
+        <div>
+          <dt>Program</dt>
+          <dd>Communication &amp; Information Sciences (HAIT)</dd>
+        </div>
+        <div>
+          <dt>Date</dt>
+          <dd>December 2017</dd>
+        </div>
+        <div>
+          <dt>Supervision</dt>
+          <dd>prof. dr. M.M. Louwerse &amp; M. Alimardani, Ph.D.</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf" download>
+          Download Thesis PDF (3.7 MB)
+        </a>
+        <a class="btn btn-secondary" href="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf">
+          View PDF in Browser
+        </a>
+        <a class="btn btn-secondary" href="https://arno.uvt.nl/show.cgi?fid=146673" rel="noopener noreferrer">
+          Tilburg University Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <blockquote cite="https://arno.uvt.nl/show.cgi?fid=146673">
+          <p>
+            In this thesis, emotion recognition performance through encephalogram (EEG) analysis is compared to the more established performance of facial expression analysis. An experiment was conducted to assess recognition performance of five discrete affective states (fear, amusement, disgust, sadness, and neutral). Participants were shown emotion-eliciting movie fragments while their EEG and facial expressions were recorded. The EEG modality was able to detect the emotions only to a limited extent and significantly underperformed compared to the face modality. The combination of modalities, however, significantly outperformed both the individual modalities. These findings (1) contribute to our knowledge of the added value of EEG to facial expression recognition and (2) encourage future research to take a multimodal approach.
+          </p>
+        </blockquote>
+      </section>
+
+      <section class="section" aria-labelledby="methodology-heading">
+        <h2 id="methodology-heading">Experimental Setup &amp; Multimodal ML Pipeline</h2>
+        <div class="grid-two">
+          <article class="card">
+            <h3>Dataset &amp; Protocol</h3>
+            <ul>
+              <li><strong>Participants:</strong> 27 Tilburg University students (16 men, 11 women, aged 18–27); 23 retained after excluding 3 missing video and 1 missing EEG recording.</li>
+              <li><strong>Stimuli:</strong> 5 counterbalanced film clips (Gabert-Quillen et al., 2015) eliciting <em>amusement</em>, <em>disgust</em>, <em>sadness</em>, <em>fear</em>, and <em>neutral</em> states, separated by maze-solving filler tasks.</li>
+              <li><strong>Sensors:</strong> 14-channel Emotiv EPOC EEG (9 rows/s) and Qconferencing Ex'ovision facial video (15 fps).</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Feature Fusion &amp; SVM Classification</h3>
+            <ul>
+              <li><strong>EEG Features:</strong> Emotiv Short-Term Excitement, Long-Term Excitement, and Engagement / Boredom (continuous 0–1).</li>
+              <li><strong>Facial Features:</strong> CERT 20 FACS Action Units plus posterior probabilities for basic emotions and neutral.</li>
+              <li><strong>Temporal Alignment:</strong> Streams aggregated into 100 synchronized subgroups per video per participant and fused at the feature level.</li>
+              <li><strong>Classifier:</strong> Weka SVM (SMO) with 10-fold cross-validation across full videos and the final 30% of each clip.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Key Quantitative Findings</h2>
+        <p>
+          Mean classification F-measures (with standard deviations in parentheses) across all five affective states for unimodal EEG (Emotiv), unimodal facial expressions (CERT), and feature-level multimodal fusion (Emotiv &amp; CERT):
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Affective State</th>
+                <th scope="col">Full Video: Emotiv</th>
+                <th scope="col">Full Video: CERT</th>
+                <th scope="col">Full Video: Emotiv &amp; CERT</th>
+                <th scope="col">Last 30%: Emotiv</th>
+                <th scope="col">Last 30%: CERT</th>
+                <th scope="col">Last 30%: Emotiv &amp; CERT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Fear</th>
+                <td>.055 (.181)</td>
+                <td>.294 (.357)</td>
+                <td class="best">.383 (.390)</td>
+                <td>.186 (.357)</td>
+                <td>.431 (.444)</td>
+                <td class="best">.592 (.423)</td>
+              </tr>
+              <tr>
+                <th scope="row">Amusement</th>
+                <td>.194 (.347)</td>
+                <td>.304 (.403)</td>
+                <td class="best">.503 (.418)</td>
+                <td>.228 (.396)</td>
+                <td>.412 (.458)</td>
+                <td class="best">.550 (.478)</td>
+              </tr>
+              <tr>
+                <th scope="row">Disgust</th>
+                <td>.056 (.185)</td>
+                <td>.272 (.385)</td>
+                <td class="best">.396 (.396)</td>
+                <td>.174 (.345)</td>
+                <td>.473 (.437)</td>
+                <td class="best">.661 (.407)</td>
+              </tr>
+              <tr>
+                <th scope="row">Sadness</th>
+                <td>.127 (.267)</td>
+                <td>.319 (.413)</td>
+                <td class="best">.445 (.437)</td>
+                <td>.316 (.419)</td>
+                <td>.458 (.482)</td>
+                <td class="best">.572 (.482)</td>
+              </tr>
+              <tr>
+                <th scope="row">Neutral</th>
+                <td>.140 (.288)</td>
+                <td>.441 (.392)</td>
+                <td class="best">.487 (.399)</td>
+                <td>.380 (.421)</td>
+                <td>.569 (.425)</td>
+                <td class="best">.656 (.405)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Statistical Highlights</h3>
+        <ul>
+          <li><strong>Multimodal gain:</strong> Combining Emotiv and CERT significantly outperformed both unimodal baselines on full video (<em>F</em>(1.10, 24.26) = 15.63, <em>p</em> &lt; .001) and on the last 30% of video (<em>F</em>(1.10, 24.26) = 16.30, <em>p</em> &lt; .001).</li>
+          <li><strong>Temporal apex effect:</strong> Using only the last 30% of each clip significantly improved F-measures across Emotiv (<em>p</em> &lt; .001, <em>r</em> = .77), CERT (<em>p</em> = .013, <em>r</em> = .50), and Emotiv &amp; CERT (<em>p</em> = .003, <em>r</em> = .59).</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">Citation</h2>
+        <figure>
+          <figcaption id="bibtex-caption">BibTeX entry for this M.Sc. thesis:</figcaption>
+          <pre role="region" aria-labelledby="bibtex-caption" tabindex="0"><code>@mastersthesis{deweert2017modality,
+  author       = {de Weert, Svevo},
+  title        = {Modality face off: Detecting affect by analyzing electroencephalography and facial expressions},
+  school       = {Tilburg University, Faculty of Humanities},
+  year         = {2017},
+  month        = {December},
+  type         = {Master's thesis},
+  address      = {Tilburg, The Netherlands},
+  url          = {https://arno.uvt.nl/show.cgi?fid=146673}
+}</code></pre>
+        </figure>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Svevo de Weert · Tilburg University (2017) ·
+        <a href="https://arno.uvt.nl/show.cgi?fid=146673" rel="noopener noreferrer">Official Archive</a> ·
+        <a href="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf">PDF</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*.log
+
+# Original duplicate PDF kept locally untouched
+file146673.pdf

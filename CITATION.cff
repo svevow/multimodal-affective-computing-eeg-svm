@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use or reference this M.Sc. thesis, please cite it using the metadata below."
+type: thesis
+title: "Modality face off: Detecting affect by analyzing electroencephalography and facial expressions"
+authors:
+  - family-names: "de Weert"
+    given-names: "Svevo"
+date-released: "2017-12-01"
+institution:
+  name: "Tilburg University"
+  department: "Communication and Information Sciences, Faculty of Humanities"
+  city: "Tilburg"
+  country: "NL"
+url: "https://arno.uvt.nl/show.cgi?fid=146673"
+abstract: >-
+  In this thesis, emotion recognition performance through encephalogram (EEG)
+  analysis is compared to the more established performance of facial expression
+  analysis. An experiment was conducted to assess recognition performance of
+  five discrete affective states (fear, amusement, disgust, sadness, and neutral).
+  Participants were shown emotion-eliciting movie fragments while their EEG and
+  facial expressions were recorded. The EEG modality was able to detect the
+  emotions only to a limited extent and significantly underperformed compared to
+  the face modality. The combination of modalities, however, significantly
+  outperformed both the individual modalities.
+keywords:
+  - affective computing
+  - multimodal machine learning
+  - electroencephalography
+  - EEG
+  - facial expression recognition
+  - support vector machine
+  - SVM
+  - emotion recognition
+  - Tilburg University

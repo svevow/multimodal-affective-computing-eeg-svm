@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://svevow.github.io/multimodal-affective-computing-eeg-svm/sitemap.xml

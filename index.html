@@ -25,11 +25,28 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGLSZY3BJ6"></script>
+  <!-- Google Consent Mode v2 (default denied before gtag loads) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+
+    var storedConsent = null;
+    try {
+      storedConsent = localStorage.getItem('cookie_consent');
+    } catch (e) {}
+
+    gtag('consent', 'default', {
+      analytics_storage: storedConsent === 'granted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGLSZY3BJ6"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-WGLSZY3BJ6');
   </script>
@@ -211,9 +228,68 @@
       <p>
         Svevo de Weert · Tilburg University (2017) ·
         <a href="https://arno.uvt.nl/show.cgi?fid=146673" rel="noopener noreferrer">Official Archive</a> ·
-        <a href="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf">PDF</a>
+        <a href="Multimodal-Affective-Computing-EEG-Facial-SVM-Thesis-Svevo-de-Weert.pdf">PDF</a> ·
+        <button type="button" class="link-button" id="consent-manage">Cookie settings</button>
       </p>
     </div>
   </footer>
+
+  <aside class="consent-banner" id="consent-banner" aria-label="Cookie consent" hidden>
+    <div class="consent-inner">
+      <p>
+        This page uses Google Analytics cookies to measure visitor traffic. No advertising cookies are used.
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-secondary" id="consent-decline">Decline</button>
+        <button type="button" class="btn btn-primary" id="consent-accept">Accept</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('consent-banner');
+      var acceptBtn = document.getElementById('consent-accept');
+      var declineBtn = document.getElementById('consent-decline');
+      var manageBtn = document.getElementById('consent-manage');
+
+      function getConsent() {
+        try {
+          return localStorage.getItem('cookie_consent');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setConsent(state) {
+        try {
+          localStorage.setItem('cookie_consent', state);
+        } catch (e) {}
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            analytics_storage: state
+          });
+        }
+        banner.hidden = true;
+      }
+
+      if (!getConsent()) {
+        banner.hidden = false;
+      }
+
+      acceptBtn.addEventListener('click', function () {
+        setConsent('granted');
+      });
+
+      declineBtn.addEventListener('click', function () {
+        setConsent('denied');
+      });
+
+      manageBtn.addEventListener('click', function () {
+        banner.hidden = false;
+        declineBtn.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
